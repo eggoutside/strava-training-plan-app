@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Editor / OS cruft
+*.swp
+*~
+Thumbs.db
+
+# Logs
+*.log
+
+# personal data — never commit
+*.csv
+profile.js

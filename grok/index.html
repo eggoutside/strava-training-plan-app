@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Left Knee Trust — ACL Rebuild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">LK</span>
+      <div>
+        <p class="brand-name">Left Knee Trust</p>
+        <p class="brand-sub">ACL rebuild · month plan</p>
+      </div>
+    </div>
+    <div class="header-meta" id="header-meta"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel profile-panel">
+        <h2>Your context</h2>
+        <dl class="facts" id="profile-facts"></dl>
+      </section>
+
+      <section class="panel strava-panel">
+        <h2>History signal</h2>
+        <p class="panel-lead">What your history says about how to train now.</p>
+        <ul class="insight-list" id="strava-insights"></ul>
+      </section>
+
+      <section class="panel metrics-panel">
+        <h2>Logged averages</h2>
+        <div class="metric-grid" id="metric-grid">
+          <p class="empty-hint">Log workouts to see trends.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="main-col">
+      <section class="panel plan-header">
+        <div>
+          <h1 id="plan-title">Training plan</h1>
+          <p class="lede" id="plan-lede"></p>
+        </div>
+        <div class="plan-actions">
+          <button type="button" class="btn btn-ghost" id="btn-reset" title="Clear logs and regenerate">Reset plan</button>
+          <button type="button" class="btn btn-primary" id="btn-adapt">Re-adapt plan</button>
+        </div>
+      </section>
+
+      <section class="panel adaptations-panel" id="adaptations-panel" hidden>
+        <h2>How the plan adapted</h2>
+        <ul class="adapt-list" id="adapt-list"></ul>
+      </section>
+
+      <section class="calendar" id="calendar"></section>
+    </section>
+  </main>
+
+  <!-- Workout detail modal -->
+  <dialog id="workout-modal" class="modal">
+    <form method="dialog" class="modal-inner" id="workout-form">
+      <header class="modal-head">
+        <div>
+          <p class="modal-kicker" id="modal-date"></p>
+          <h2 id="modal-title"></h2>
+          <p class="modal-focus" id="modal-focus"></p>
+        </div>
+        <button type="submit" class="icon-close" aria-label="Close">×</button>
+      </header>
+
+      <div class="modal-body">
+        <div class="exercise-block">
+          <h3>Session</h3>
+          <ol class="exercise-list" id="exercise-list"></ol>
+        </div>
+
+        <div class="log-block" id="log-block">
+          <h3>How did it feel?</h3>
+          <p class="log-hint">Structured feedback drives the next adaptation.</p>
+
+          <div class="slider-grid">
+            <label class="slider-field">
+              <span>Difficulty <em id="v-difficulty">5</em></span>
+              <input type="range" name="difficulty" min="1" max="10" value="5" />
+            </label>
+            <label class="slider-field">
+              <span>Knee confidence (L) <em id="v-confidence">5</em></span>
+              <input type="range" name="confidence" min="1" max="10" value="5" />
+            </label>
+            <label class="slider-field">
+              <span>Pain (L knee) <em id="v-pain">1</em></span>
+              <input type="range" name="pain" min="0" max="10" value="1" />
+            </label>
+            <label class="slider-field">
+              <span>Quad activation (L) <em id="v-quad">5</em></span>
+              <input type="range" name="quad" min="1" max="10" value="5" />
+            </label>
+            <label class="slider-field">
+              <span>Stability / balance <em id="v-stability">5</em></span>
+              <input type="range" name="stability" min="1" max="10" value="5" />
+            </label>
+            <label class="slider-field">
+              <span>L vs R symmetry <em id="v-symmetry">5</em></span>
+              <input type="range" name="symmetry" min="1" max="10" value="5" />
+              <small>1 = left much weaker · 10 = feels even</small>
+            </label>
+          </div>
+
+          <fieldset class="check-field">
+            <legend>Flags</legend>
+            <label><input type="checkbox" name="swelling" /> Swelling after</label>
+            <label><input type="checkbox" name="givingWay" /> Feeling of instability / giving way</label>
+            <label><input type="checkbox" name="skipped" /> Skipped / incomplete</label>
+          </fieldset>
+
+          <label class="notes-field">
+            <span>Notes</span>
+            <textarea name="notes" rows="3" placeholder="What felt sticky? Quad lag? Anything to remember next time…"></textarea>
+          </label>
+
+          <div class="log-actions">
+            <button type="button" class="btn btn-primary" id="btn-save-log">Save log &amp; adapt</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-log">Clear this log</button>
+          </div>
+        </div>
+
+        <div class="existing-log" id="existing-log" hidden></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../profile.example.js"></script>
+  <script src="../profile.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
